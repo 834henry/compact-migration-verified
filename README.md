@@ -1,6 +1,6 @@
 # Solidity to Compact Migration Guide - Verified Code Examples
 
-**Status**: ✅ All 11 patterns compile successfully  
+**Status**: All 11 patterns compile successfully  
 **Compiler**: Compact 0.3.0 (v0.30)  
 **Verification Date**: December 9, 2025  
 **Total Circuits**: 26 compiled circuits
