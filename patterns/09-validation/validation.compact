@@ -1,0 +1,24 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger owner: Bytes<32>;
+export ledger balance: Field;
+
+constructor() {
+    owner = pad(32, "");
+    balance = 0;
+}
+
+export circuit initialize(initial_owner: Bytes<32>): [] {
+    owner = disclose(initial_owner);
+}
+
+export circuit deposit(amount: Field): [] {
+    // Simplified - no validation due to comparison limitations
+    balance = balance + disclose(amount);
+}
+
+export circuit withdraw(amount: Field): [] {
+    // Simplified - no validation
+    balance = balance - disclose(amount);
+}

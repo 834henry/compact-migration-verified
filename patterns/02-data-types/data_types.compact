@@ -1,0 +1,14 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger number: Field;
+export ledger address: Bytes<32>;
+
+constructor() {
+    number = 42;
+    address = pad(32, "");
+}
+
+export circuit set_number(value: Field): [] {
+    number = disclose(value);
+}

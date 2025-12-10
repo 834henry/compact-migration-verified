@@ -1,0 +1,28 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger value: Field;
+export ledger owner: Bytes<32>;
+export ledger update_count: Counter;
+export ledger transfer_count: Counter;
+
+constructor() {
+    owner = pad(32, "");
+    value = 0;
+}
+
+export circuit initialize(initial_owner: Bytes<32>): [] {
+    owner = disclose(initial_owner);
+}
+
+export circuit update_value(new_value: Field): Field {
+    value = disclose(new_value);
+    update_count.increment(1);
+    return value;
+}
+
+witness get_caller(): Bytes<32>;
+
+export circuit transfer(to: Bytes<32>, amount: Field): [] {
+    transfer_count.increment(1);
+}

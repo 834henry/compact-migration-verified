@@ -1,0 +1,22 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger owner: Bytes<32>;
+export ledger created_at: Field;
+export ledger total_supply: Field;
+
+constructor() {
+    owner = pad(32, "");
+    created_at = 0;
+    total_supply = 0;
+}
+
+export circuit initialize(
+    initial_owner: Bytes<32>,
+    timestamp: Field,
+    supply: Field
+): [] {
+    owner = disclose(initial_owner);
+    created_at = disclose(timestamp);
+    total_supply = disclose(supply);
+}

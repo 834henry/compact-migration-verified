@@ -1,0 +1,19 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger stored_value: Field;
+export ledger owner: Bytes<32>;
+
+constructor() {
+    stored_value = 0;
+    owner = pad(32, "");
+}
+
+export circuit initialize(initial_value: Field, owner_address: Bytes<32>): [] {
+    stored_value = disclose(initial_value);
+    owner = disclose(owner_address);
+}
+
+export circuit set_value(new_value: Field): [] {
+    stored_value = disclose(new_value);
+}

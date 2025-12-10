@@ -1,0 +1,28 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger total_supply: Field;
+export ledger owner: Bytes<32>;
+export ledger computed_result: Field;
+
+witness get_secret_value(): Field;
+
+constructor() {
+    total_supply = 0;
+    owner = pad(32, "");
+    computed_result = 0;
+}
+
+export circuit initialize(owner_address: Bytes<32>): [] {
+    owner = disclose(owner_address);
+}
+
+export circuit compute_with_secret(): [] {
+    // Store result instead of returning it
+    computed_result = disclose(get_secret_value() + 100);
+}
+
+export circuit disclose_secret(): [] {
+    // Explicitly disclose private data
+    total_supply = disclose(get_secret_value());
+}

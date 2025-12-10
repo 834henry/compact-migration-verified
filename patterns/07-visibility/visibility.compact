@@ -1,0 +1,21 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger internal_state: Field;
+
+constructor() {
+    internal_state = 0;
+}
+
+export circuit public_function(): Field {
+    return internal_state;
+}
+
+export circuit external_function(value: Field): [] {
+    internal_state = disclose(value);
+}
+
+export circuit update_and_return(new_value: Field): Field {
+    internal_state = disclose(new_value);
+    return new_value;
+}

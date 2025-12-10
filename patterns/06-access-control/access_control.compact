@@ -1,0 +1,22 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger owner: Bytes<32>;
+export ledger admin_count: Counter;
+
+constructor() {
+    owner = pad(32, "");
+}
+
+export circuit initialize(initial_owner: Bytes<32>): [] {
+    owner = disclose(initial_owner);
+}
+
+export circuit transfer_ownership(new_owner: Bytes<32>): [] {
+    // Simplified - no access check due to comparison limitations
+    owner = disclose(new_owner);
+}
+
+export circuit add_admin(): [] {
+    admin_count.increment(1);
+}

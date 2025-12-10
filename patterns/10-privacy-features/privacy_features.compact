@@ -1,0 +1,25 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger public_counter: Field;
+export ledger disclosed_value: Field;
+export ledger computation_result: Field;
+
+witness get_secret_value(): Field;
+
+constructor() {
+    public_counter = 0;
+    disclosed_value = 0;
+    computation_result = 0;
+}
+
+export circuit compute_privately(): [] {
+    // Store result instead of returning
+    computation_result = disclose(get_secret_value() * 2 + 100);
+}
+
+export circuit reveal_secret(): [] {
+    // Selective disclosure
+    disclosed_value = disclose(get_secret_value());
+    public_counter = public_counter + 1;
+}

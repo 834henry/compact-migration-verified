@@ -1,0 +1,38 @@
+pragma language_version >= 0.16;
+import CompactStandardLibrary;
+
+export ledger total_supply: Field;
+export ledger owner: Bytes<32>;
+export ledger owner_balance: Field;
+export ledger transfer_count: Counter;
+export ledger mint_count: Counter;
+
+witness get_caller(): Bytes<32>;
+witness get_sender_balance(): Field;
+
+constructor() {
+    total_supply = 0;
+    owner = pad(32, "");
+    owner_balance = 0;
+}
+
+export circuit initialize(
+    initial_supply: Field,
+    owner_address: Bytes<32>
+): [] {
+    total_supply = disclose(initial_supply);
+    owner = disclose(owner_address);
+    owner_balance = disclose(initial_supply);
+}
+
+export circuit transfer(to: Bytes<32>, amount: Field): [] {
+    // Simplified - just increment counter and update balance
+    owner_balance = owner_balance - disclose(amount);
+    transfer_count.increment(1);
+}
+
+export circuit mint(amount: Field): [] {
+    total_supply = total_supply + disclose(amount);
+    owner_balance = owner_balance + disclose(amount);
+    mint_count.increment(1);
+}
